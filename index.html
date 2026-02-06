@@ -1,0 +1,203 @@
+Index.HTML
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <title>Nabi Muhammad Family Tree - Talitha</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Family Tree Nabi Muhammad SAW</h1>
+        <p>UAS Matematika Informatika &bull; Level 2</p>
+
+        <nav>
+            <button id="btn-input">Input Data</button>
+            <button id="btn-visual" class="active">Visualisasi Tree</button>
+            <button id="btn-panduan">Panduan</button>
+            <button id="btn-algoritma">Algoritma</button>
+            <button id="btn-struktur">Struktur Data</button>
+            <button id="btn-about">About</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Input Section -->
+        <section id="input">
+            <div class="card">
+                <h2>Input Anggota Keluarga</h2>
+                <p>Tambahkan node baru ke dalam struktur pohon keluarga.</p>
+                <br>
+                
+                <form id="familyForm">
+                    <label for="name">Nama Anggota</label>
+                    <input type="text" id="name" placeholder="Contoh: Halimah Sa'diyah" required />
+
+                    <label for="role">Peran (Role)</label>
+                    <input type="text" id="role" placeholder="Contoh: Ibu Susuan" required />
+
+                    <label for="parentSelect">Orang Tua (Parent Node)</label>
+                    <select id="parentSelect" required>
+                        <!-- Opsi akan diisi oleh JavaScript secara dinamis -->
+                    </select>
+                    
+                    <div class="note" style="margin-bottom: 15px; font-size: 0.9em; color: #666;">
+                        <em>*Pilih orang tua dari daftar yang sudah ada. Node baru akan muncul di bawahnya.</em>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Tambah Node</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Visualisasi Section -->
+        <section id="visual" class="active">
+            <div class="card">
+                <h2>Visualisasi Family Tree</h2>
+                <p style="margin-bottom: 20px;">Struktur hierarki silsilah keluarga (Level 2).</p>
+                
+                <!-- Tree Container -->
+                <div class="tree-container">
+                    <div class="tree" id="treeOutput">
+                        <!-- Tree akan dirender oleh JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Panduan -->
+        <section id="panduan">
+            <div class="card">
+                <h2>Panduan Aplikasi</h2>
+                <ol style="padding-left: 20px; line-height: 1.8;">
+                    <li>Buka menu <strong>Visualisasi Tree</strong> untuk melihat struktur keluarga Nabi Muhammad SAW.</li>
+                    <li>Buka menu <strong>Input Data</strong> untuk menambahkan anggota keluarga baru.</li>
+                    <li>Pilih siapa "Orang Tua" dari node yang ingin ditambahkan.</li>
+                    <li>Klik <strong>Tambah Node</strong> dan lihat perubahannya di Visualisasi.</li>
+                    <li>Pelajari logika pembentukan pohon di menu Algoritma dan Struktur Data.</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Algoritma -->
+        <section id="algoritma">
+            <div class="card">
+                <h2>Algoritma</h2>
+                <p>Berikut adalah pseudocode dari fungsi render pohon rekursif yang digunakan:</p>
+                <br>
+                <pre>
+FUNCTION renderTree(node)
+  IF node is NULL
+    RETURN empty string
+  
+  INIT htmlString = "<li>"
+  
+  // Buat elemen kartu node
+  htmlString = htmlString + "<div class='tree-node'>"
+  htmlString = htmlString + node.name
+  htmlString = htmlString + "<span class='role'>" + node.role + "</span>"
+  htmlString = htmlString + "</div>"
+
+  // Cek apakah ada anak (children)
+  IF node.children has items
+    htmlString = htmlString + "<ul>"
+    FOR EACH child IN node.children
+      htmlString = htmlString + renderTree(child) // Rekursi
+    END FOR
+    htmlString = htmlString + "</ul>"
+  END IF
+
+  htmlString = htmlString + "</li>"
+  RETURN htmlString
+END FUNCTION
+                </pre>
+            </div>
+        </section>
+
+        <!-- Struktur Data -->
+        <section id="struktur">
+            <div class="card">
+                <h2>Representasi Struktur Data</h2>
+                <p>Struktur data yang digunakan adalah <strong>Tree (Pohon)</strong> dengan representasi JSON Object.</p>
+                <br>
+                <pre>
+const familyData = {
+  id: 1,
+  name: "Nabi Muhammad SAW",
+  role: "Anak",
+  children: [
+    {
+      id: 2,
+      name: "Abdullah",
+      role: "Ayah",
+      children: [
+        { 
+           id: 5,
+           name: "Abdul Muttalib", 
+           role: "Kakek",
+           children: [] 
+        }
+      ]
+    },
+    {
+      id: 3,
+      name: "Aminah binti Wahb",
+      role: "Ibu",
+      children: [
+        { id: 4, name: "Wahb", role: "Nenek (Ayah Ibu)", children: [] },
+        { id: 6, name: "Barrah", role: "Nenek (Ibu Ibu)", children: [] }
+      ]
+    }
+  ]
+};
+                </pre>
+                <p>Objek ini memiliki properti <code>children</code> yang merupakan array, memungkinkan struktur hierarki bertingkat (Depth > 1).</p>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="about">
+            <div class="card">
+                <h2>About Developer</h2>
+                <div class="profile-section">
+                    <div>
+                        <div class="img-profil">🧑‍🎓</div>
+                    </div>
+                    <div class="info-list">
+                        <ul>
+                            <li><strong>Nama Mahasiswa :</strong> Talitha Zahira Dharmawan</li>
+                            <li><strong>NIM :</strong> 252505016</li>
+                            <li><strong>Kelas :</strong> Sistem Informasi</li>
+                            <li><strong>Level Challenge :</strong> Level 2 Interactive Tree</li>
+                            <li><strong>Tema :</strong> Soft Blue & Pastel Pink</li>
+                        </ul>
+                        
+                        <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
+                        
+                        <h4 style="margin-bottom:10px;">Info Dosen</h4>
+                        <ul>
+                            <li><strong>Dosen :</strong> Iin Sholihin, M.Kom</li>
+                            <li><strong>NIDN :</strong> 5943765666130312</li>
+                            <li>
+                                <strong>Link :</strong> 
+                                <a href="https://kangsolihin.web.id" target="_blank" style="color: var(--darker-blue);">Kang Solihin Personal Web</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>UAS Matematika Informatika © 2025 - Talitha Zahira Dharmawan</p>
+    </footer>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
